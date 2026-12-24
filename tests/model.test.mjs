@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { ratioToCents, commaCents, tetDriftCents } from '../web/js/model.js';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const data = JSON.parse(fs.readFileSync(path.join(root, 'web/data/study.json'), 'utf8'));
+
+test('3 tuning systems listed', () => assert.equal(data.systems.length, 3));
+test('octave 2:1 = exact 1200 cents', () => assert.equal(ratioToCents(2), 1200));
+test('unison 1:1 = exact 0 cents', () => assert.equal(ratioToCents(1), 0));
+test('pure fifth 3:2 ~701.955 cents', () => assert.ok(Math.abs(ratioToCents(1.5) - 701.955) < 0.01));
+test('Pythagorean comma (12 fifths) ~23.46 cents', () => assert.ok(Math.abs(commaCents(12) - 23.46) < 0.02));
+test('(3/2)^12 / 2^7 ~1.01364', () => assert.ok(Math.abs(Math.pow(1.5,12)/Math.pow(2,7) - 1.013643) < 1e-4));
+test('12-TET bends each fifth by ~ -1.955 cents', () => assert.ok(Math.abs(tetDriftCents(1) - (-1.955)) < 0.01));
+test('12 stacked 12-TET fifths cancel comma exactly', () => assert.ok(Math.abs(commaCents(12) + tetDriftCents(12)) < 1e-9));
+test('meantone fifth narrower than 12-TET', () => assert.ok(data.systems[1].cents < data.systems[2].cents));
+test('pure fifth wider than 12-TET', () => assert.ok(data.systems[0].cents > data.systems[2].cents));
+test('commaCents(0) = 0', () => assert.equal(commaCents(0), 0));
+test('all system cents near 700', () => data.systems.forEach(s => assert.ok(s.cents > 690 && s.cents < 710)));

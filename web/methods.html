@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Methods · Pythagorean Comma Tuning Trap</title>
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Methodology &amp; Limits · #383</div>
+  <h1>How Pythagorean Comma Tuning Trap is computed</h1>
+  <p class="thesis">Log-base-2 cents conversion showing the fundamental impossibility of closing pure 3:2 fifths into 2:1 octaves.</p>
+</section>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Core equations</h3>
+  <p style="font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;background:var(--bg2,#f4f1ea);padding:12px 14px;border-radius:6px;overflow-x:auto">Cents = 1,200 · log₂(r) &nbsp;|&nbsp; Comma = 1,200 · log₂(3¹² / 2¹⁹) = +23.46¢</p>
+</div>
+<div class="card panel" style="margin-bottom:16px">
+  <h3>Data &amp; parameter sources</h3>
+  <ul><li><strong>Musical Acoustics / Fundamental Theorem of Arithmetic:</strong> Unique prime factorization prohibits 3ᵃ = 2ᵇ for integers > 0.</li></ul>
+</div>
+<div class="card panel">
+  <h3>What this calculation cannot say</h3>
+  <ul><li>Ignores piano string stiffness inharmonicity (octave stretch).</li></ul>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { renderChrome } from './js/kit.js';
+renderChrome({ brandMain: "(3/2)\u00b9\u00b2 \u2260 2\u2077", brandSub: "Why Pianos Must Be 'Out of Tune'", repo: "https://github.com/sanh2o/just-intonation-pythagorean-comma-drift", tabs: [['home','index.html',"Overview"],['calc','calculator.html',"Calculator"],['meth','methods.html',"Methods"]], active: 'meth', footerHtml: '<span>Open data &amp; first principles</span><span>MIT License</span>' });
+</script>
+</body></html>

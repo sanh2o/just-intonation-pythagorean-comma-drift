@@ -1,0 +1,1 @@
+{"schema":"comma-v1","systems":[{"id":"just_3_2","label":"Pure Just Fifth (3:2)","cents":701.955,"note":"Zero beat interference"},{"id":"meantone","label":"Quarter-comma Meantone","cents":696.578,"note":"Sweet thirds, wolf fifth"},{"id":"et_12","label":"Modern 12-TET Piano","cents":700.0,"note":"−1.96¢ per fifth, all keys OK"}]}

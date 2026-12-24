@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Pythagorean Comma Tuning Trap</title>
+<meta name="description" content="Why can’t a piano have pure 3:2 fifths AND pure 2:1 octaves at the same time?">
+<meta property="og:title" content="Pythagorean Comma Tuning Trap">
+<meta property="og:image" content="og-card.png">
+<link rel="stylesheet" href="css/site.css">
+</head><body>
+<header class="mast"><div class="in"></div></header>
+<main class="wrap">
+<section class="hero">
+  <div class="kicker">Tier 3 Audit · #383 · Language, music, games & mind · TeraSurSync · GLOBAL / IN / EU</div>
+  <h1>Why can’t a piano have pure 3:2 fifths AND pure 2:1 octaves at the same time?</h1>
+  <p class="thesis" id="thesis">Computing baseline from open parameters...</p>
+</section>
+<div class="kpis" id="kpis"></div>
+<div class="card panel" style="margin:16px 0">
+  <h3>Fifth-interval tuning error vs. pure 3:2 ratio (cents)</h3>
+  <div id="chart"></div>
+  <p class="small" style="margin:8px 0 0;color:var(--muted)" id="chart-note">12 pure fifths overshoot 7 octaves by 23.46 cents (~1/4 semitone) — forcing equal temperament to bend every fifth by −1.96 cents!</p>
+</div>
+<div class="card panel">
+  <div class="sec-h"><h3 style="margin:0">Musical temperament error ledger</h3><a class="small" href="calculator.html">Open interactive lab →</a></div>
+  <div class="tbl"><table id="tbl"></table></div>
+</div>
+</main>
+<footer><div class="in"></div></footer>
+<script type="module">
+import { COL, fmt, svg, text, scale, nice, ticks, hover, clear, renderChrome } from './js/kit.js';
+import { ratioToCents, commaCents, tetDriftCents } from './js/model.js';
+renderChrome({ brandMain: "(3/2)\u00b9\u00b2 \u2260 2\u2077", brandSub: "Why Pianos Must Be 'Out of Tune'", repo: "https://github.com/sanh2o/just-intonation-pythagorean-comma-drift", tabs: [['home','index.html',"Overview"],['calc','calculator.html',"Calculator"],['meth','methods.html',"Methods"]], active: 'home', footerHtml: '<span>Open-data &amp; first-principles audit</span><span>MIT License</span>' });
+const data = await (await fetch('./data/study.json')).json();
+const comma=commaCents(12), per=tetDriftCents(1);
+document.getElementById('thesis').innerHTML = `Number theory forbids perfect piano tuning: because <strong>3¹² = 531,441 ≠ 2¹⁹ = 524,288</strong>, 12 pure fifths overshoot 7 octaves by <strong>+${comma.toFixed(2)} cents</strong>. Every modern piano compromises by bending every fifth flat by <strong>${per.toFixed(2)} cents</strong>.`;
+document.getElementById('kpis').innerHTML = `<div class="kpi good"><b>701.96¢</b><span>Pure 3:2 fifth</span></div><div class="kpi"><b>700.00¢</b><span>12-TET piano fifth</span></div><div class="kpi warn"><b>+${comma.toFixed(2)}¢</b><span>Pythagorean comma</span></div><div class="kpi"><b>${per.toFixed(2)}¢</b><span>Compromise / fifth</span></div>`;
+const W=680, H=175, sx=scale(-6, 26, 225, W-75);
+const g=svg('svg',{viewBox:`0 0 ${W} ${H}`,class:'chart'},document.getElementById('chart'));
+svg('line',{x1:sx(0),x2:sx(0),y1:10,y2:H-18,stroke:COL.ink,'stroke-width':1.5},g);
+[['12-TET fifth (−1.96¢)',per,COL.teal],['Quarter-comma meantone',696.578-701.955,COL.indigo],['12× pure fifths overshoot',comma,COL.terra]].forEach(([l,v,c],i)=>{const y=22+i*46,x0=Math.min(sx(0),sx(v)),w=Math.abs(sx(v)-sx(0));text(g,217,y+17,l,{'text-anchor':'end','font-size':10.5});const b=svg('rect',{x:x0,y:y+2,width:Math.max(3,w),height:24,rx:3,fill:c},g);text(g,v>=0?x0+w+6:x0-6,y+18,`${v>0?'+':''}${v.toFixed(2)}¢`,{'text-anchor':v>=0?'start':'end',class:'lbl'});hover(b,`<b>${l}</b><br>${v.toFixed(2)} cents vs. pure 3:2`);});
+document.getElementById('tbl').innerHTML = `<thead><tr><th>System</th><th class="num">Fifth Size</th><th class="num">vs. Pure</th><th>Tradeoff</th></tr></thead><tbody>`+data.systems.map(s=>`<tr><td>${s.label}</td><td class="num">${s.cents.toFixed(2)}¢</td><td class="num">${(s.cents-701.955).toFixed(2)}¢</td><td>${s.note}</td></tr>`).join('')+`</tbody>`;
+</script>
+</body></html>
